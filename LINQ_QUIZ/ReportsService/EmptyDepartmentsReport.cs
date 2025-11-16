@@ -15,6 +15,14 @@ namespace LINQ_QUIZ.ReportsService
             IEnumerable<User> users = UserSource.GetAllUsers();
 
             // Implement the logic to get the list of empty departments
+            var allDepartments = users
+                .Where(u => u.Department != null)
+                .Select(u => u.Department)
+                .Distinct();
+            var emptyDepartments = allDepartments
+                .Where(d => d.Users.Count == 0);
+
+            return emptyDepartments;
         }
     }
 }

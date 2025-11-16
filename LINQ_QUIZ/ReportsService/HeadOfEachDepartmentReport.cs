@@ -14,6 +14,13 @@ namespace LINQ_QUIZ.ReportsService
         {
             IEnumerable<User> users = UserSource.GetAllUsers();
             // Implement the logic to get the head of each department
+            var headOfDepartment = users
+                .Where(u => u.Department != null &&
+                    users.Any(sub => sub.Manager == u &&
+                        sub.Department == u.Department))
+                .Select(u => (department: u.Department!, user: u));
+
+            return headOfDepartment;
 
         }
     }

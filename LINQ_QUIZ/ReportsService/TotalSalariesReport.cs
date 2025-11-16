@@ -17,6 +17,9 @@ namespace LINQ_QUIZ.ReportsService
         {
             IEnumerable<User> users = UserSource.GetAllUsers();
             // Implement the logic to calculate the total salaries
+            var totalSalaries = users.Sum(u => u.GetCurrentSalary());
+
+            return totalSalaries;
         }
     }
 }

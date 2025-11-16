@@ -1,0 +1,6 @@
+﻿why we implent Departnet in this way?
+why not using Enum? (10%)
+
+It will be simpler with Enum but in real world application we may need to add more properties, more departments 
+and it will not be with these simple IDs of departments so we use this way to be more flexible in future changes. As Enum is immutable.
+this will constrain us to change the code immediately if we need to add more properties to department or more departments.
